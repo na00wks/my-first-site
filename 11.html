@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інна — Учениця 11 класу | Персональна візитка</title>
+    
+    <!-- Підключення сучасного шрифту Inter та Plus Jakarta Sans з Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Підключення іконок Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Конфігурація Tailwind для кастомних шрифтів та анімацій -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#3C1518',       // Глибокий темний бордовий (основний фон)
+                            surface: '#69140E',  // Насичений темно-червоний (картки та блоки)
+                            accent: '#A44200',   // Теракотово-помаранчевий (акценти, обводки)
+                            gold: '#D58936',     // Теплий золотисто-бурштиновий (підзаголовки, градієнти)
+                            neon: '#FFFB46',     // Яскравий неоново-жовтий (головні акценти, кнопки)
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 8s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#3C1518] text-[#FFFDF5] font-sans antialiased selection:bg-[#FFFB46] selection:text-[#3C1518] overflow-x-hidden relative">
+
+    <!-- Декоративні фонові градієнтні плями (Ambient Glow) -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[#69140E]/60 rounded-full mix-blend-screen filter blur-3xl animate-blob"></div>
+        <div class="absolute top-[20%] right-[-5%] w-96 h-96 bg-[#A44200]/35 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-10%] left-[20%] w-[500px] h-[500px] bg-[#D58936]/20 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+        <!-- Тонка сітка на фоні -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#D5893618_1px,transparent_1px),linear-gradient(to_bottom,#D5893618_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+    </div>
+
+    <!-- Навігаційна панель (Glassmorphism) -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#3C1518]/80 border-b border-[#D58936]/25">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Логотип / Ім'я -->
+            <a href="#" class="font-display font-bold text-xl tracking-tight flex items-center gap-2 group">
+                <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#A44200] via-[#D58936] to-[#FFFB46] flex items-center justify-center text-[#3C1518] text-sm font-extrabold shadow-lg shadow-[#A44200]/40 group-hover:scale-105 transition-transform">
+                    І
+                </span>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#FFFDF5] to-[#D58936]">
+                    Інна<span class="text-[#FFFB46]">.</span>
+                </span>
+            </a>
+
+            <!-- Навігаційні посилання -->
+            <nav class="hidden sm:flex items-center gap-8 text-sm font-medium text-[#FFFDF5]/80">
+                <a href="#about" class="hover:text-[#FFFB46] transition-colors">Головна</a>
+                <a href="#interests" class="hover:text-[#FFFB46] transition-colors">Захоплення</a>
+                <a href="#ai-tools" class="hover:text-[#FFFB46] transition-colors">AI для навчання</a>
+            </nav>
+
+            <!-- Кнопка швидкої дії -->
+            <a href="#ai-tools" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#FFFDF5] bg-[#69140E]/80 hover:bg-[#A44200] border border-[#D58936]/40 hover:border-[#FFFB46] backdrop-blur-sm transition-all duration-300 hover:shadow-lg hover:shadow-[#FFFB46]/15">
+                Мій вибір AI ✨
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. ГОЛОВНИЙ БЛОК (HERO SECTION) -->
+        <section id="about" class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pt-32 lg:pb-36 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto">
+                <!-- Бейдж статусу -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#69140E]/70 border border-[#D58936]/50 text-[#FFFB46] text-xs sm:text-sm font-medium mb-8 backdrop-blur-sm animate-float">
+                    <span class="w-2 h-2 rounded-full bg-[#FFFB46] animate-ping"></span>
+                    <span>Учениця 11 класу</span>
+                </div>
+
+                <!-- Привітання та Ім'я -->
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1] text-[#FFFDF5]">
+                    Привіт! Я — <br class="sm:hidden">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#FFFB46] via-[#D58936] to-[#FFFB46]">
+                        Інна
+                    </span>
+                </h1>
+
+                <!-- Коротке мотивуюче гасло -->
+                <p class="text-lg sm:text-xl text-[#FFFDF5]/90 leading-relaxed mb-10 max-w-2xl mx-auto font-light">
+                    «Мрію масштабно, навчаюся із задоволенням та відкриваю світ через мови, технології й естетику руху вперед».
+                </p>
+
+                <!-- Кнопки дій -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#interests" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-bold text-[#3C1518] bg-[#FFFB46] hover:bg-[#D58936] hover:text-[#3C1518] shadow-lg shadow-[#FFFB46]/25 hover:shadow-[#D58936]/40 transition-all duration-300 flex items-center justify-center gap-2">
+                        <span>Дізнатися більше про мене</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#ai-tools" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-semibold text-[#FFFDF5] bg-[#69140E]/60 hover:bg-[#A44200]/70 border border-[#D58936]/50 hover:border-[#FFFB46] backdrop-blur-md transition-all duration-300 flex items-center justify-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-[#FFFB46]"></i>
+                        <span>Топ-3 AI для навчання</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. МОЇ ІНТЕРЕСИ ТА ЗАХОПЛЕННЯ -->
+        <section id="interests" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="mb-12 sm:mb-16 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-[#D58936] font-semibold text-sm uppercase tracking-wider">Що мене надихає</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 text-[#FFFB46]">
+                        Мої інтереси та захоплення
+                    </h2>
+                </div>
+                <p class="text-[#FFFDF5]/75 text-sm sm:text-base max-w-md">
+                    Речі, які наповнюють мій день енергією, формують мій стиль та мотивують ставати кращою щодня.
+                </p>
+            </div>
+
+            <!-- Сітка карток (2x2 на десктопі) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                
+                <!-- Картка 1: Нью-Йорк -->
+                <div class="group relative rounded-3xl p-7 sm:p-8 bg-[#69140E]/45 hover:bg-[#69140E]/75 border border-[#D58936]/30 hover:border-[#FFFB46]/70 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 shadow-xl shadow-[#3C1518]/60">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#A44200]/40 to-[#D58936]/20 border border-[#D58936]/50 flex items-center justify-center text-[#FFFB46] mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="building-2" class="w-7 h-7"></i>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <h3 class="font-display text-2xl font-bold text-[#FFFDF5] group-hover:text-[#FFFB46] transition-colors">Нью-Йорк</h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#A44200]/40 text-[#FFFB46] border border-[#D58936]/40">Місто мрії</span>
+                    </div>
+                    <p class="text-[#FFFDF5]/85 leading-relaxed text-sm sm:text-base">
+                        Неймовірна атмосфера мегаполісу, який ніколи не спить. Вогні Таймс-Сквер, хмарочоси Мангеттена та відчуття безмежних можливостей надихають мене йти до своїх цілей.
+                    </p>
+                </div>
+
+                <!-- Картка 2: Тварини -->
+                <div class="group relative rounded-3xl p-7 sm:p-8 bg-[#69140E]/45 hover:bg-[#69140E]/75 border border-[#D58936]/30 hover:border-[#FFFB46]/70 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 shadow-xl shadow-[#3C1518]/60">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#A44200]/40 to-[#D58936]/20 border border-[#D58936]/50 flex items-center justify-center text-[#FFFB46] mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="paw-print" class="w-7 h-7"></i>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <h3 class="font-display text-2xl font-bold text-[#FFFDF5] group-hover:text-[#FFFB46] transition-colors">Тварини</h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#A44200]/40 text-[#D58936] border border-[#D58936]/40">Тепло та турбота</span>
+                    </div>
+                    <p class="text-[#FFFDF5]/85 leading-relaxed text-sm sm:text-base">
+                        Щира любов до природи та чотирилапих друзів. Спілкування з тваринами дарує гармонію, вчить доброті, відповідальності та вмінню радіти простим моментам.
+                    </p>
+                </div>
+
+                <!-- Картка 3: Porsche -->
+                <div class="group relative rounded-3xl p-7 sm:p-8 bg-[#69140E]/45 hover:bg-[#69140E]/75 border border-[#D58936]/30 hover:border-[#FFFB46]/70 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 shadow-xl shadow-[#3C1518]/60">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#A44200]/40 to-[#D58936]/20 border border-[#D58936]/50 flex items-center justify-center text-[#FFFB46] mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="gauge" class="w-7 h-7"></i>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <h3 class="font-display text-2xl font-bold text-[#FFFDF5] group-hover:text-[#FFFB46] transition-colors">Porsche</h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#A44200]/40 text-[#FFFB46] border border-[#D58936]/40">Естетика та драйв</span>
+                    </div>
+                    <p class="text-[#FFFDF5]/85 leading-relaxed text-sm sm:text-base">
+                        Досконала інженерія, культовий силует та естетика швидкості. Для мене Porsche — це символ безкомпромісної якості, характеру та прагнення до ідеалу в кожній деталі.
+                    </p>
+                </div>
+
+                <!-- Картка 4: Вивчення мов -->
+                <div class="group relative rounded-3xl p-7 sm:p-8 bg-[#69140E]/45 hover:bg-[#69140E]/75 border border-[#D58936]/30 hover:border-[#FFFB46]/70 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 shadow-xl shadow-[#3C1518]/60">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#A44200]/40 to-[#D58936]/20 border border-[#D58936]/50 flex items-center justify-center text-[#FFFB46] mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="languages" class="w-7 h-7"></i>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <h3 class="font-display text-2xl font-bold text-[#FFFDF5] group-hover:text-[#FFFB46] transition-colors">Вивчення мов</h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#A44200]/40 text-[#D58936] border border-[#D58936]/40">Світ без кордонів</span>
+                    </div>
+                    <p class="text-[#FFFDF5]/85 leading-relaxed text-sm sm:text-base">
+                        Кожна нова мова — це ключ до розуміння іншої культури, подорожей та вільного спілкування з людьми по вому світу. Це мій улюблений спосіб розвивати мислення.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. ТОП-3 УЛЮБЛЕНІ AI-ІНСТРУМЕНТИ ДЛЯ НАВЧАННЯ -->
+        <section id="ai-tools" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="rounded-[2rem] p-6 sm:p-10 lg:p-12 bg-gradient-to-b from-[#69140E]/60 to-[#3C1518]/80 border border-[#D58936]/35 backdrop-blur-2xl shadow-2xl">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#A44200]/35 border border-[#D58936]/50 text-[#FFFB46] text-xs font-semibold uppercase tracking-wider mb-4">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                        <span>Smart Learning</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#FFFB46] mb-4">
+                        Топ-3 AI-інструменти для навчання
+                    </h2>
+                    <p class="text-[#FFFDF5]/85 text-sm sm:text-base">
+                        Сучасні помічники, які допомагають мені готуватися до уроків в 11 класі, практикувати іноземні мови та структурувати складні теми.
+                    </p>
+                </div>
+
+                <!-- 3 картки AI-сервісів -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- 1. Claude -->
+                    <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" 
+                       class="group flex flex-col justify-between rounded-2xl p-6 bg-[#3C1518]/85 hover:bg-[#69140E]/90 border border-[#D58936]/30 hover:border-[#FFFB46] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#FFFB46]/15">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-[#A44200]/35 border border-[#D58936]/50 flex items-center justify-center text-[#FFFB46] font-display font-bold text-xl">
+                                    C
+                                </div>
+                                <span class="inline-flex items-center gap-1 text-xs font-medium text-[#D58936] group-hover:text-[#FFFB46] transition-colors">
+                                    claude.ai
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-[#FFFDF5] mb-2 group-hover:text-[#FFFB46] transition-colors">
+                                Claude
+                            </h3>
+                            <p class="text-[#FFFDF5]/80 text-sm leading-relaxed mb-6">
+                                Мій фаворит для роботи з великими текстами, написання есе та глибокого аналізу літератури. Пояснює складні речі дуже природною та зрозумілою мовою.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-[#D58936]/20 flex items-center justify-between text-xs font-semibold text-[#D58936] group-hover:text-[#FFFB46] transition-colors">
+                            <span>Відкрити Claude</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <!-- 2. ChatGPT -->
+                    <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" 
+                       class="group flex flex-col justify-between rounded-2xl p-6 bg-[#3C1518]/85 hover:bg-[#69140E]/90 border border-[#D58936]/30 hover:border-[#FFFB46] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#FFFB46]/15">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-[#A44200]/35 border border-[#D58936]/50 flex items-center justify-center text-[#FFFB46]">
+                                    <i data-lucide="message-square-code" class="w-6 h-6"></i>
+                                </div>
+                                <span class="inline-flex items-center gap-1 text-xs font-medium text-[#D58936] group-hover:text-[#FFFB46] transition-colors">
+                                    chatgpt.com
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-[#FFFDF5] mb-2 group-hover:text-[#FFFB46] transition-colors">
+                                ChatGPT
+                            </h3>
+                            <p class="text-[#FFFDF5]/80 text-sm leading-relaxed mb-6">
+                                Універсальний репетитор 24/7: ідеальний для діалогів іноземними мовами, перевірки граматики, мозкового штурму ідей та швидкого повторення правил.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-[#D58936]/20 flex items-center justify-between text-xs font-semibold text-[#D58936] group-hover:text-[#FFFB46] transition-colors">
+                            <span>Відкрити ChatGPT</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <!-- 3. Gemini -->
+                    <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" 
+                       class="group flex flex-col justify-between rounded-2xl p-6 bg-[#3C1518]/85 hover:bg-[#69140E]/90 border border-[#D58936]/30 hover:border-[#FFFB46] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#FFFB46]/15">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-[#A44200]/35 border border-[#D58936]/50 flex items-center justify-center text-[#FFFB46]">
+                                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                                </div>
+                                <span class="inline-flex items-center gap-1 text-xs font-medium text-[#D58936] group-hover:text-[#FFFB46] transition-colors">
+                                    gemini.google.com
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-[#FFFDF5] mb-2 group-hover:text-[#FFFB46] transition-colors">
+                                Gemini
+                            </h3>
+                            <p class="text-[#FFFDF5]/80 text-sm leading-relaxed mb-6">
+                                Незамінний помічник для пошуку актуальної інформації, підготовки презентацій, створення конспектів та швидкої візуалізації навчальних матеріалів.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-[#D58936]/20 flex items-center justify-between text-xs font-semibold text-[#D58936] group-hover:text-[#FFFB46] transition-colors">
+                            <span>Відкрити Gemini</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. СТИЛЬНИЙ ФУТЕР -->
+    <footer class="border-t border-[#D58936]/25 bg-[#3C1518]/90 backdrop-blur-md mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#A44200] via-[#D58936] to-[#FFFB46] flex items-center justify-center text-[#3C1518] font-display font-bold text-sm">
+                        І
+                    </span>
+                    <div>
+                        <p class="font-display font-bold text-[#FFFDF5] text-sm">Інна — Учениця 11 класу</p>
+                        <p class="text-xs text-[#D58936]">Нью-Йорк • Тварини • Porsche • Мови</p>
+                    </div>
+                </div>
+
+                <!-- Швидкі посилання на AI у футері -->
+                <div class="flex items-center gap-5 text-xs sm:text-sm text-[#FFFDF5]/75">
+                    <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFFB46] transition-colors">Claude</a>
+                    <span class="text-[#A44200]">•</span>
+                    <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFFB46] transition-colors">ChatGPT</a>
+                    <span class="text-[#A44200]">•</span>
+                    <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFFB46] transition-colors">Gemini</a>
+                </div>
+
+                <p class="text-xs text-[#D58936]/80">
+                    &copy; <span id="current-year"></span> Створено з натхненням ✨
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Ініціалізація іконок та поточного року -->
+    <script>
+        try {
+            lucide.createIcons();
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        } catch (error) {
+            console.error('Помилка ініціалізації скриптів:', error);
+        }
+    </script>
+</body>
+</html>
